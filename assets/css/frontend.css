@@ -1,0 +1,629 @@
+/**
+ * EgyDevInfo Down Payment for WooCommerce - Frontend Styles
+ *
+ * Brand palette:
+ *   Primary green:  #1a7e3e
+ *   Dark green:     #145d2c  (hover / emphasis)
+ *   Light green bg: #e8f5ed  (highlighted rows / selections)
+ *
+ * @package WC_Down_Payment
+ */
+
+/* ==========================================================================
+   Payment Breakdown Card  (matches the Deposit Payment Methods visual style)
+   ========================================================================== */
+
+/* Outer <tr> cell — zero out WooCommerce's default padding/border */
+.wcdp-breakdown > td {
+    padding: 8px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+/* Card container */
+.wcdp-breakdown-card {
+    margin: 4px 0;
+    border: 2px solid #1a7e3e;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #e8f5ed;
+}
+
+/* Gradient header — same as .wcdp-deposit-header */
+.wcdp-breakdown-header {
+    background: linear-gradient(135deg, #145d2c 0%, #1a7e3e 100%);
+    padding: 12px 20px;
+}
+
+.wcdp-breakdown-header h3 {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* List reset */
+.wcdp-breakdown-list {
+    list-style: none;
+    margin: 0;
+    padding: 12px;
+}
+
+/* Each row card — same as .wcdp-deposit-gateway-item */
+.wcdp-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+.wcdp-breakdown-item:last-child {
+    margin-bottom: 0;
+}
+
+.wcdp-breakdown-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.wcdp-breakdown-value {
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+    margin-inline-start: 12px;
+}
+
+/* Payment type sub-label e.g. "(50%)" */
+.wcdp-payment-type {
+    display: block;
+    font-weight: normal;
+    font-size: 0.85em;
+    color: #1a7e3e;
+    margin-top: 2px;
+}
+
+/* Original total — dim + strikethrough */
+.wcdp-original-total-item .wcdp-breakdown-label {
+    color: #495057;
+}
+
+.wcdp-original-total-item .wcdp-breakdown-value {
+    text-decoration: line-through;
+    color: #6c757d;
+    font-weight: normal;
+}
+
+/* Down payment row — green accent card */
+.wcdp-down-payment-item {
+    border-color: #1a7e3e;
+    background-color: #e8f5ed;
+}
+
+.wcdp-down-payment-item .wcdp-breakdown-label {
+    color: #145d2c;
+}
+
+.wcdp-down-payment-item .wcdp-breakdown-value {
+    color: #145d2c;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* Remaining row — amber accent card */
+.wcdp-remaining-item {
+    background-color: #fff8e1;
+    border-color: #ffe082;
+}
+
+.wcdp-remaining-item .wcdp-breakdown-label {
+    color: #856404;
+}
+
+.wcdp-remaining-item .wcdp-breakdown-value {
+    color: #856404;
+}
+
+/* ==========================================================================
+   Cart Notice
+   ========================================================================== */
+
+.wcdp-cart-notice {
+    background-color: #e8f5ed;
+}
+
+.wcdp-info-notice {
+    padding: 10px 15px;
+    background-color: #e8f5ed;
+    border: 1px solid #1a7e3e;
+    border-radius: 4px;
+    color: #145d2c;
+    font-size: 0.9em;
+}
+
+/* ==========================================================================
+   Order Details Page (Thank You & My Account)
+   ========================================================================== */
+
+.wcdp-order-breakdown {
+    margin: 30px 0;
+}
+
+.wcdp-order-breakdown h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.wcdp-order-breakdown table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.wcdp-order-breakdown th,
+.wcdp-order-breakdown td {
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    text-align: start;
+}
+
+.wcdp-order-breakdown th {
+    width: 50%;
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.wcdp-order-breakdown .wcdp-paid td {
+    color: #1a7e3e;
+    font-weight: 700;
+}
+
+.wcdp-order-breakdown .wcdp-remaining td {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Animation for payment method change
+   ========================================================================== */
+
+.wcdp-updating {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.wcdp-breakdown-card.wcdp-animate {
+    animation: wcdp-highlight 0.5s ease;
+}
+
+@keyframes wcdp-highlight {
+    0% {
+        border-color: #ffc107;
+        box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.35);
+    }
+    100% {
+        border-color: #1a7e3e;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+    .wcdp-breakdown-item {
+        padding: 9px 11px;
+        font-size: 0.95em;
+    }
+
+    .wcdp-order-breakdown th,
+    .wcdp-order-breakdown td {
+        display: block;
+        width: 100%;
+    }
+
+    .wcdp-order-breakdown th {
+        border-bottom: none;
+    }
+
+    .wcdp-order-breakdown td {
+        border-top: none;
+        padding-top: 5px;
+    }
+}
+
+/* ==========================================================================
+   WooCommerce Block Checkout Compatibility
+   ========================================================================== */
+
+.wp-block-woocommerce-checkout .wcdp-breakdown-card {
+    margin: 8px 0;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .wcdp-breakdown-card,
+    .wcdp-order-breakdown {
+        background-color: transparent !important;
+        border-color: #000 !important;
+        box-shadow: none !important;
+    }
+
+    .wcdp-breakdown-header {
+        background: #333 !important;
+    }
+
+    .wcdp-breakdown-item {
+        background-color: transparent !important;
+        border-color: #ccc !important;
+    }
+
+    .wcdp-breakdown-value,
+    .wcdp-breakdown-label {
+        color: #000 !important;
+    }
+}
+
+/* ==========================================================================
+   Payment Choice Radio Buttons
+   ========================================================================== */
+
+.wcdp-payment-choice {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+}
+
+.wcdp-payment-choice h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.1em;
+    color: #333;
+    font-weight: 600;
+}
+
+.wcdp-payment-choice-options {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wcdp-payment-choice-options li {
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.wcdp-payment-choice-options li:last-child {
+    margin-bottom: 0;
+}
+
+.wcdp-payment-choice-options li:hover {
+    border-color: #1a7e3e;
+    background-color: #e8f5ed;
+}
+
+.wcdp-payment-choice-options label {
+    display: block;
+    cursor: pointer;
+    margin: 0;
+}
+
+.wcdp-payment-choice-radio {
+    margin-inline-end: 10px;
+    vertical-align: middle;
+}
+
+.wcdp-choice-label {
+    font-weight: 600;
+    color: #333;
+    vertical-align: middle;
+}
+
+.wcdp-choice-description {
+    display: block;
+    margin-top: 5px;
+    margin-inline-start: 24px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/* Selected state — EgyDevInfo green */
+.wcdp-payment-choice-options li:has(input:checked) {
+    border-color: #1a7e3e;
+    background-color: #e8f5ed;
+}
+
+.wcdp-payment-choice-options li:has(input:checked) .wcdp-choice-label {
+    color: #145d2c;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .wcdp-payment-choice {
+        padding: 12px;
+    }
+
+    .wcdp-payment-choice-options li {
+        padding: 10px 12px;
+    }
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+.wcdp-breakdown:focus-within {
+    outline: 2px solid #1a7e3e;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .wcdp-down-payment-item {
+        background-color: #000;
+        border-color: #fff;
+    }
+
+    .wcdp-down-payment-item .wcdp-breakdown-label,
+    .wcdp-down-payment-item .wcdp-breakdown-value {
+        color: #fff;
+    }
+
+    .wcdp-remaining-item {
+        background-color: #fff;
+        border: 2px solid #000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .wcdp-breakdown-card.wcdp-animate {
+        animation: none;
+    }
+
+    .wcdp-updating {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+   Deposit Payment Methods Section (for COD orders)
+   ========================================================================== */
+
+.wcdp-deposit-payment-methods {
+    margin: 20px 0;
+    padding: 0;
+    background-color: #e8f5ed;
+    border: 2px solid #1a7e3e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.wcdp-deposit-header {
+    background: linear-gradient(135deg, #145d2c 0%, #1a7e3e 100%);
+    padding: 15px 20px;
+    color: white;
+}
+
+.wcdp-deposit-header h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: white;
+}
+
+.wcdp-deposit-info {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.95;
+}
+
+.wcdp-deposit-gateway-list {
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+}
+
+.wcdp-deposit-gateway-item {
+    margin-bottom: 10px;
+    padding: 12px 15px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.wcdp-deposit-gateway-item:last-child {
+    margin-bottom: 0;
+}
+
+.wcdp-deposit-gateway-item:hover {
+    border-color: #1a7e3e;
+    box-shadow: 0 2px 8px rgba(26, 126, 62, 0.15);
+}
+
+.wcdp-deposit-gateway-item label {
+    display: block;
+    cursor: pointer;
+    margin: 0;
+}
+
+.wcdp-deposit-gateway-radio {
+    margin-inline-end: 10px;
+    vertical-align: middle;
+}
+
+.wcdp-deposit-gateway-label {
+    font-weight: 600;
+    color: #333;
+    vertical-align: middle;
+}
+
+.wcdp-gateway-icon {
+    display: inline-block;
+    margin-inline-start: 8px;
+    vertical-align: middle;
+}
+
+.wcdp-gateway-icon img {
+    max-height: 24px;
+    width: auto;
+}
+
+.wcdp-deposit-gateway-description {
+    display: block;
+    margin-top: 5px;
+    margin-inline-start: 24px;
+    font-size: 0.85em;
+    color: #666;
+}
+
+/* Selected deposit gateway — EgyDevInfo green */
+.wcdp-deposit-gateway-item:has(input:checked) {
+    border-color: #1a7e3e;
+    background-color: #e8f5ed;
+}
+
+.wcdp-deposit-gateway-item:has(input:checked) .wcdp-deposit-gateway-label {
+    color: #145d2c;
+}
+
+.wcdp-deposit-summary {
+    padding: 12px 20px;
+    background-color: #fff3e0;
+    border-top: 1px solid #ffe0b2;
+}
+
+.wcdp-deposit-summary p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #e65100;
+}
+
+/* No gateways available */
+.wcdp-deposit-payment-methods.wcdp-no-gateways {
+    background-color: #ffebee;
+    border-color: #ef5350;
+}
+
+.wcdp-deposit-notice.wcdp-error {
+    padding: 20px;
+    text-align: center;
+}
+
+.wcdp-deposit-notice.wcdp-error p {
+    margin: 0;
+    color: #c62828;
+}
+
+/* ==========================================================================
+   Deposit Method Instruction Block
+   Visible only for the selected card (mirrors WooCommerce gateway descriptions)
+   ========================================================================== */
+
+/* Hidden by default; shown when card is selected */
+.wcdp-deposit-instructions {
+    display: none;
+    margin-top: 10px;
+    margin-inline-start: 24px;   /* aligns with the label text */
+    padding: 12px 14px;
+    background-color: #f0f9f4;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    font-size: 0.88em;
+    line-height: 1.65;
+    color: #333;
+}
+
+/* Show via .wcdp-selected class (set by PHP on load & by JS on change) */
+.wcdp-deposit-gateway-item.wcdp-selected .wcdp-deposit-instructions {
+    display: block;
+}
+
+/* Progressive enhancement: native :has() for modern browsers */
+/* phpcs:ignore */
+.wcdp-deposit-gateway-item:has(input:checked) .wcdp-deposit-instructions {
+    display: block;
+}
+
+.wcdp-deposit-instructions p {
+    margin: 0 0 8px;
+}
+
+.wcdp-deposit-instructions p:last-child {
+    margin-bottom: 0;
+}
+
+/* "Pay via …" action button inside the instructions block */
+.wcdp-pay-now-button {
+    display: inline-block;
+    margin: 2px 0 6px;
+    padding: 8px 18px;
+    font-size: 0.95em;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Wallet destination number — large, legible */
+.wcdp-wallet-number-display {
+    display: inline-block;
+    margin-inline-start: 6px;
+    font-size: 1.15em;
+    letter-spacing: 0.05em;
+    color: #145d2c;
+}
+
+/* WhatsApp number link */
+.wcdp-whatsapp-link {
+    margin-inline-start: 4px;
+    color: #1a7e3e;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.wcdp-whatsapp-link:hover {
+    text-decoration: underline;
+}
+
+/* "We'll process your order…" note */
+.wcdp-process-note {
+    color: #555;
+    font-style: italic;
+}
+
+/* Selected card state — border + background already set above,
+   but also make the label bolder for extra affordance */
+.wcdp-deposit-gateway-item.wcdp-selected .wcdp-deposit-gateway-label,
+.wcdp-deposit-gateway-item:has(input:checked) .wcdp-deposit-gateway-label {
+    color: #145d2c;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .wcdp-deposit-header {
+        padding: 12px 15px;
+    }
+
+    .wcdp-deposit-gateway-list {
+        padding: 10px;
+    }
+
+    .wcdp-deposit-gateway-item {
+        padding: 10px 12px;
+    }
+}

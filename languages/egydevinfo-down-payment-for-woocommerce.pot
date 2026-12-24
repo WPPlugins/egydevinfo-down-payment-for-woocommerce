@@ -1,0 +1,253 @@
+# Down Payment for COD & Gateways - Translation Template
+# Copyright (C) 2024 Egypt Web Developers
+# This file is distributed under the GPL v2 or later.
+# Egypt Web Developers <https://egydevinfo.com>, 2024.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Down Payment for COD & Gateways 1.0.0\n"
+"Report-Msgid-Bugs-To: https://egydevinfo.com\n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: Egypt Web Developers <info@egydevinfo.com>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+
+#: egydevinfo-down-payment-for-woocommerce.php
+msgid "Down Payment for COD & Gateways requires %s to be installed and activated."
+msgstr ""
+
+#: egydevinfo-down-payment-for-woocommerce.php
+msgid "Down Payment for COD & Gateways requires PHP version %s or higher."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Down Payment"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Down Payment Settings"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Configure the mandatory down payment system for your store. The down payment amount will be charged online, and the remaining amount will be collected upon delivery."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Enable Down Payment"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Enable the down payment system"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Down Payment Type"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Choose whether the down payment is a percentage of the total or a fixed amount."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Percentage"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Fixed Amount"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Down Payment Value"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Enter the down payment value. For percentage, enter a number between 1-100. For fixed amount, enter the amount in your store currency."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Allowed Payment Gateways"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Select the payment gateways that should use the down payment system. Only selected gateways will charge the down payment amount."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Select payment gateways"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "How It Works"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Customer adds products to cart and proceeds to checkout."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "If customer selects an allowed payment gateway, the cart total is replaced with the down payment amount."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Customer pays only the down payment amount online."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "The remaining amount is shown in the order and will be collected upon delivery."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Order status is set to On-Hold or Processing (never auto-completed)."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Note:"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "The down payment is calculated from the total (products + shipping + tax)."
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Settings"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Order Total"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+#: includes/class-order-handler.php
+msgid "Down Payment"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+#: includes/class-order-handler.php
+msgid "Remaining on Delivery"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Note: Down payment applies when using: %s"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Down payment order. Paid now: %1$s. Remaining on delivery: %2$s. Original total: %3$s."
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Order status reverted from completed. Down payment orders require manual completion."
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Down payment order received. Awaiting delivery and remaining payment."
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Down Payment Details"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Original Order Total:"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Remaining on Delivery:"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Down Payment Information"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Order not found."
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "This is not a down payment order."
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Original Total:"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Paid (Down Payment):"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Remaining:"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Collect remaining amount upon delivery."
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "DOWN PAYMENT DETAILS"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Original Order Total: %s"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Amount Paid Now: %s"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Remaining on Delivery: %s"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Payment Breakdown"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Amount Paid Now"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Payment Details"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Amount Paid"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Allow Full Payment Option"
+msgstr ""
+
+#: includes/class-admin-settings.php
+msgid "Allow customers to choose to pay the full amount instead of just the down payment. Note: This option is NOT available for Cash on Delivery - COD orders always require down payment."
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Payment Option"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Pay Down Payment Now (%s)"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Pay remaining amount on delivery"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Pay Full Amount Now (%s)"
+msgstr ""
+
+#: includes/class-checkout-handler.php
+msgid "Complete payment in one transaction"
+msgstr ""
+
+#: includes/class-order-handler.php
+msgid "Customer chose to pay full amount. No down payment applied."
+msgstr ""

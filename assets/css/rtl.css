@@ -1,0 +1,304 @@
+/**
+ * Down Payment for COD & Gateways - RTL Styles
+ *
+ * This file provides RTL (Right-to-Left) support for Arabic and other RTL languages.
+ * It uses logical CSS properties where possible for better maintainability.
+ *
+ * @package WC_Down_Payment
+ */
+
+/* ==========================================================================
+   Base RTL Adjustments
+   ========================================================================== */
+
+/* Use logical properties for automatic RTL support */
+.wcdp-breakdown th,
+.wcdp-breakdown td {
+    text-align: start; /* Logical property - works for both LTR and RTL */
+}
+
+.wcdp-order-breakdown th,
+.wcdp-order-breakdown td {
+    text-align: start;
+}
+
+/* ==========================================================================
+   Payment Breakdown RTL
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-breakdown th,
+[dir="rtl"] .wcdp-breakdown td {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-payment-type {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-info-notice {
+    text-align: right;
+    direction: rtl;
+}
+
+/* ==========================================================================
+   Order Details RTL
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-order-breakdown {
+    direction: rtl;
+}
+
+[dir="rtl"] .wcdp-order-breakdown h2 {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-order-breakdown th,
+[dir="rtl"] .wcdp-order-breakdown td {
+    text-align: right;
+}
+
+/* ==========================================================================
+   Email RTL (inline styles supplement)
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-email-breakdown {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-email-breakdown table {
+    direction: rtl;
+}
+
+[dir="rtl"] .wcdp-email-breakdown td:first-child {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-email-breakdown td:last-child {
+    text-align: left;
+}
+
+/* ==========================================================================
+   Admin RTL Adjustments
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-admin-order-meta {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-admin-order-meta h3 {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-payment-table td {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-meta-box-content {
+    direction: rtl;
+    text-align: right;
+}
+
+/* ==========================================================================
+   Currency Symbol Positioning
+   ========================================================================== */
+
+/* Arabic currency formatting - ensure symbol appears correctly */
+[dir="rtl"] .woocommerce-Price-amount {
+    direction: ltr;
+    unicode-bidi: embed;
+}
+
+/* Keep numbers in LTR within RTL context */
+[dir="rtl"] .wcdp-breakdown .woocommerce-Price-amount,
+[dir="rtl"] .wcdp-order-breakdown .woocommerce-Price-amount {
+    direction: ltr;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   Form Elements RTL
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-multiselect {
+    text-align: right;
+}
+
+[dir="rtl"] .select2-container--default .select2-selection--multiple {
+    text-align: right;
+}
+
+[dir="rtl"] .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    float: right;
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+/* ==========================================================================
+   Payment Choice RTL
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-payment-choice {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-payment-choice h3 {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-payment-choice-options li {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-payment-choice-radio {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+[dir="rtl"] .wcdp-choice-description {
+    margin-right: 24px;
+    margin-left: 0;
+}
+
+/* ==========================================================================
+   Deposit Payment Methods RTL
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-deposit-payment-methods {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-deposit-header h3 {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-deposit-gateway-item {
+    text-align: right;
+}
+
+[dir="rtl"] .wcdp-deposit-gateway-radio {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+[dir="rtl"] .wcdp-gateway-icon {
+    margin-right: 8px;
+    margin-left: 0;
+}
+
+[dir="rtl"] .wcdp-deposit-gateway-description {
+    margin-right: 24px;
+    margin-left: 0;
+}
+
+[dir="rtl"] .wcdp-deposit-summary {
+    text-align: right;
+}
+
+/* ==========================================================================
+   Checkout Page RTL
+   ========================================================================== */
+
+[dir="rtl"] #order_review .wcdp-breakdown th {
+    text-align: right;
+    padding-right: 15px;
+    padding-left: 0;
+}
+
+[dir="rtl"] #order_review .wcdp-breakdown td {
+    text-align: left;
+    padding-left: 15px;
+    padding-right: 0;
+}
+
+/* ==========================================================================
+   My Account Orders RTL
+   ========================================================================== */
+
+[dir="rtl"] .woocommerce-orders-table .wcdp-remaining-notice {
+    text-align: right;
+}
+
+/* ==========================================================================
+   Notices and Alerts RTL
+   ========================================================================== */
+
+[dir="rtl"] .wcdp-info-notice::before {
+    content: none; /* Remove any LTR-specific icons */
+}
+
+[dir="rtl"] .wcdp-cart-notice th {
+    text-align: right;
+}
+
+/* ==========================================================================
+   Mobile RTL Adjustments
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+    [dir="rtl"] .wcdp-breakdown th,
+    [dir="rtl"] .wcdp-breakdown td {
+        text-align: right;
+    }
+
+    [dir="rtl"] .wcdp-order-breakdown th,
+    [dir="rtl"] .wcdp-order-breakdown td {
+        text-align: right;
+    }
+}
+
+/* ==========================================================================
+   WooCommerce Block Checkout RTL
+   ========================================================================== */
+
+[dir="rtl"] .wp-block-woocommerce-checkout .wcdp-breakdown {
+    flex-direction: row-reverse;
+}
+
+/* ==========================================================================
+   Print Styles RTL
+   ========================================================================== */
+
+@media print {
+    [dir="rtl"] .wcdp-breakdown,
+    [dir="rtl"] .wcdp-order-breakdown {
+        direction: rtl;
+        text-align: right;
+    }
+}
+
+/* ==========================================================================
+   Arabic-Specific Typography
+   ========================================================================== */
+
+[lang="ar"] .wcdp-breakdown,
+[lang="ar"] .wcdp-order-breakdown,
+[lang="ar"] .wcdp-admin-order-meta {
+    font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Arabic Typesetting', sans-serif;
+    line-height: 1.6;
+}
+
+[lang="ar"] .wcdp-breakdown th,
+[lang="ar"] .wcdp-breakdown td {
+    font-size: 1em;
+}
+
+/* ==========================================================================
+   Bidirectional Text Support
+   ========================================================================== */
+
+/* Ensure proper handling of mixed LTR/RTL content */
+.wcdp-bidi-isolate {
+    unicode-bidi: isolate;
+}
+
+.wcdp-bidi-override-rtl {
+    unicode-bidi: bidi-override;
+    direction: rtl;
+}
+
+.wcdp-bidi-override-ltr {
+    unicode-bidi: bidi-override;
+    direction: ltr;
+}
